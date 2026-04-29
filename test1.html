@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+    <title>ClearDrop | Water that works as hard as you do</title>
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+ 
+
+        body {
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            line-height: 1.6;
+
+            color: #1a2a3a;
+
+            background-color: #f8fafc;
+
+        }
+
+ 
+
+        /* Navigation */
+
+        .navbar {
+
+            background-color: #0A2F6C;
+
+            padding: 1rem 2rem;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+        }
+
+ 
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+ 
+
+        .logo-icon {
+
+            background: linear-gradient(135deg, #0A2F6C, #4DA8DA);
+
+            width: 40px;
+
+            height: 40px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+        }
+
+ 
+
+        .logo-text {
+
+            color: white;
+
+            font-size: 1.5rem;
+
+            font-weight: bold;
+
+        }
+
+ 
+
+        .logo-text span {
+
+            color: #4DA8DA;
+
+        }
+
+ 
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 1.5rem;
+
+            flex-wrap: wrap;
+
+        }
+
+ 
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 500;
+
+            transition: color 0.3s;
+
+        }
+
+ 
+
+        .nav-links a:hover {
+
+            color: #4DA8DA;
+
+        }
+
+ 
+
+        /* Mobile menu button */
+
+        .menu-btn {
+
+            display: none;
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+        }
+
+ 
+
+        /* Main content */
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding: 2rem;
+
+        }
+
+ 
+
+        .page {
+
+            display: none;
+
+            animation: fadeIn 0.5s ease;
+
+        }
+
+ 
+
+        .page.active {
+
+            display: block;
+
+        }
+
+ 
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; transform: translateY(10px); }
+
+            to { opacity: 1; transform: translateY(0); }
+
+        }
+
+ 
+
+        h1 {
+
+            font-size: 2.5rem;
+
+            color: #0A2F6C;
+
+            margin-bottom: 1rem;
+
+        }
+
+ 
+
+        h2 {
+
+            font-size: 1.8rem;
+
+            color: #0A2F6C;
+
+            margin: 1.5rem 0 1rem 0;
+
+        }
+
+ 
+
+        h3 {
+
+            font-size: 1.3rem;
+
+            color: #1a3a5a;
+
+            margin: 1rem 0 0.5rem 0;
+
+        }
+
+ 
+
+        /* Advert styling */
+
+        .advert {
+
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+
+            color: white;
+
+            padding: 1rem;
+
+            border-radius: 12px;
+
+            margin: 1.5rem 0;
+
+            text-align: center;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+        }
+
+ 
+
+        .advert p {
+
+            font-size: 1.1rem;
+
+            font-weight: bold;
+
+        }
+
+ 
+
+        .advert small {
+
+            font-size: 0.9rem;
+
+        }
+
+ 
+
+        /* Hero section */
+
+        .hero {
+
+            background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+
+            padding: 3rem;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            margin-bottom: 2rem;
+
+        }
+
+ 
+
+        .hero-image-placeholder {
+
+            background-color: #0A2F6C;
+
+            color: white;
+
+            padding: 2rem;
+
+            border-radius: 16px;
+
+            margin: 1rem 0;
+
+            text-align: center;
+
+        }
+
+ 
+
+        .btn {
+
+            display: inline-block;
+
+            background-color: #0A2F6C;
+
+            color: white;
+
+            padding: 12px 28px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            margin: 1rem 0.5rem;
+
+            transition: background 0.3s;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+ 
+
+        .btn-orange {
+
+            background-color: #FF6B35;
+
+        }
+
+ 
+
+        .btn-orange:hover {
+
+            background-color: #e55a2b;
+
+        }
+
+ 
+
+        .btn:hover {
+
+            background-color: #1a4a8a;
+
+        }
+
+ 
+
+        .benefits {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 1.5rem;
+
+            margin: 2rem 0;
+
+        }
+
+ 
+
+        .benefit-card {
+
+            background: white;
+
+            padding: 1.5rem;
+
+            border-radius: 12px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+            text-align: center;
+
+        }
+
+ 
+
+        .testimonial {
+
+            background: white;
+
+            padding: 1.5rem;
+
+            border-radius: 12px;
+
+            margin: 1rem 0;
+
+            border-left: 4px solid #0A2F6C;
+
+        }
+
+ 
+
+/* Gallery grid container */
+
+.gallery-grid {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 40px;
+
+    min-height: 80vh;
+
+}
+
+ 
+
+/* Top row - 3 squares */
+
+.top-row {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+
+}
+
+ 
+
+/* Bottom row - 2 squares centered */
+
+.bottom-row {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 40px;
+
+}
+
+ 
+
+/* Gallery item styling - LARGER for laptop */
+
+.gallery-item {
+
+    background: #e2e8f0;
+
+    border-radius: 12px;
+
+    width: 280px;
+
+    height: 280px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #0A2F6C;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    overflow: hidden;
+
+}
+
+ 
+
+/* Images inside gallery items */
+
+.gallery-item img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+}
+
+ 
+
+/* Make it responsive for smaller laptops */
+
+@media (max-width: 1200px) {
+
+    .gallery-item {
+
+        width: 220px;
+
+        height: 220px;
+
+    }
+
+    .top-row, .bottom-row {
+
+        gap: 30px;
+
+    }
+
+}
+
+ 
+
+/* For smaller screens */
+
+@media (max-width: 900px) {
+
+    .gallery-item {
+
+        width: 180px;
+
+        height: 180px;
+
+    }
+
+    .top-row, .bottom-row {
+
+        gap: 20px;
+
+    }
+
+}
+
+        /* Form */
+
+        .contact-form {
+
+            background: white;
+
+            padding: 2rem;
+
+            border-radius: 16px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+        }
+
+ 
+
+        .form-group {
+
+            margin-bottom: 1rem;
+
+        }
+
+ 
+
+        label {
+
+            display: block;
+
+            margin-bottom: 0.5rem;
+
+            font-weight: 500;
+
+        }
+
+ 
+
+        input, textarea {
+
+            width: 100%;
+
+            padding: 0.75rem;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 8px;
+
+            font-family: inherit;
+
+        }
+
+ 
+
+        .social-links {
+
+            margin: 2rem 0;
+
+            display: flex;
+
+            gap: 1rem;
+
+        }
+
+ 
+
+        .social-icon {
+
+            background: #0A2F6C;
+
+            color: white;
+
+            padding: 0.5rem 1rem;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+        }
+
+ 
+
+        footer {
+
+            background-color: #0A2F6C;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 1.5rem;
+
+            margin-top: 2rem;
+
+        }
+
+ 
+
+        /* Mobile responsive */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                gap: 1rem;
+
+            }
+
+            .nav-links {
+
+                display: none;
+
+                flex-direction: column;
+
+                text-align: center;
+
+                width: 100%;
+
+                gap: 0.8rem;
+
+            }
+
+            .nav-links.show {
+
+                display: flex;
+
+            }
+
+            .menu-btn {
+
+                display: block;
+
+                position: absolute;
+
+                top: 1rem;
+
+                right: 1rem;
+
+            }
+
+            h1 { font-size: 1.8rem; }
+
+            h2 { font-size: 1.4rem; }
+
+            .hero { padding: 1.5rem; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+ 
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">💧</div>
+
+        <div class="logo-text">Clear<span>Drop</span></div>
+
+    </div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="#" onclick="showPage('home'); return false;">Home</a>
+
+        <a href="#" onclick="showPage('about'); return false;">About Us</a>
+
+        <a href="#" onclick="showPage('product'); return false;">Product</a>
+
+        <a href="#" onclick="showPage('gallery'); return false;">Gallery</a>
+
+        <a href="#" onclick="showPage('contact'); return false;">Contact Us</a>
+
+    </div>
+
+</nav>
+
+ 
+
+<main>
+
+    <!-- HOME PAGE -->
+
+    <div id="home" class="page active">
+
+        <div class="container">
+
+            <div class="hero">
+
+                <h1>💧 Clean Water Anywhere, Anytime</h1>
+
+                <p>No electricity? No problem. ClearDrop filters your tap water during load-shedding.</p>
+
+                <div class="hero-image-placeholder">
+
+                  
+                </div>
+
+                <a href="#" onclick="showPage('product'); return false;" class="btn btn-orange">🛒 Shop Now – From R249</a>
+
+            </div>
+
+ 
+
+            <!-- ADVERT (Required on Home page) -->
+
+            <div class="advert">
+
+                <p>🔥 LIMITED OFFER: First 500 students get a FREE replacement filter! 🔥</p>
+
+                <small>Use code: CLEARDROP2026 at checkout • Ends 30 May 2026</small>
+
+            </div>
+
+ 
+
+            <h2>Why ClearDrop?</h2>
+
+            <div class="benefits">
+
+                <div class="benefit-card">⚡ <strong>No Electricity Needed</strong><br>Works during load-shedding</div>
+
+                <div class="benefit-card">💰 <strong>Saves R500+/semester</strong><br>No more buying bottled water</div>
+
+                <div class="benefit-card">🔬 <strong>Removes 99% Impurities</strong><br>Chlorine, sediment, bad taste</div>
+
+                <div class="benefit-card">🌍 <strong>Eco-Friendly</strong><br>One bottle = 300 plastic bottles saved</div>
+
+            </div>
+
+ 
+
+            <h2>What Students Are Saying</h2>
+
+            <div class="testimonial">
+
+                ⭐⭐⭐⭐⭐ <br>
+
+                "No more queuing for water during blackouts! This bottle lives on my desk." <br>
+
+                <strong>— Thabo, Wits University</strong>
+
+            </div>
+
+            <div class="testimonial">
+
+                ⭐⭐⭐⭐⭐ <br>
+
+                "The tap water in our res tastes like a swimming pool. ClearDrop fixed it instantly." <br>
+
+                <strong>— Lerato, UP</strong>
+
+            </div>
+
+ 
+
+            <div style="background: #e2e8f0; padding: 1rem; border-radius: 12px; text-align: center;">
+
+                ✅ SABS Certified | ✅ BPA-Free | ✅ 6-Month Warranty
+
+            </div>
+
+        </div>
+
+    </div>
+
+ 
+
+    <!-- ABOUT US PAGE -->
+
+    <div id="about" class="page">
+
+        <div class="container">
+
+            <h1>About ClearDrop</h1>
+
+            <div class="hero-image-placeholder" style="background: #4DA8DA;">
+
+                📖 
+
+            </div>
+
+            <h2>Our Story</h2>
+
+            <p>ClearDrop was born in a Kimberley dorm room. Our founder, a second-year SPU student, got tired of drinking chlorine-flavoured tap water and lugging 5L bottles up three flights of stairs during load-shedding. 
+                The idea was simple.
+                Why students need this: Kimberley water tastes like chlorine and clogs kettles. Buying 5L bottles costs R25 each. Queuing to refill during load-shedding wastes study time. Our filter sits at the bottom of your bottle with a “dirty filter here” label, so you know exactly when to swap it. One bottle + one filter = 2-3 months of clean water. That’s 150L for the price of 6 shop bottles.  
+
+Why buy us: We’re built for student life — durable, dorm-desk sized, and the filter cartridge is cheap to replace. No subscriptions, no confusing parts. Just unscrew the base, twist out the dirty filter, pop in a new one. Spend your money on textbooks and Kota, not bottled water.
+ <strong>Why can't tap water be clean, affordable, and always available?</strong></p>
+
+           
+
+            <h2>Our Mission</h2>
+
+            <p>We design 5L filter bottles that turn dodgy dorm tap water into clean drinking water for under R4/day — no boiling, no plastic waste, no hassle.  
+</p>
+
+           
+
+            <h2>Our Vision</h2>
+
+            <p>A campus where every student has safe, affordable water without the stress of load-shedding, bad taste, or empty wallets.  
+
+            </p>
+
+           
+
+            <h2>Our Values</h2>
+
+            <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+
+                <li>💧 Health first – Clean water for everyone</li>
+
+                <li>🌱 Sustainability – Zero unnecessary plastic</li>
+
+                <li>⚡ Innovation – Designed for South African realities</li>
+
+            </ul>
+
+           
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #e2e8f0; border-radius: 12px;">
+
+                🤝 Proud partner of the Green Campus Initiative
+
+            </div>
+
+        </div>
+
+    </div>
+
+ 
+
+    <!-- PRODUCT/SERVICES PAGE -->
+
+    <div id="product" class="page">
+
+        <div class="container">
+
+            <h1>ClearDrop 5L Gravity Filter Bottle</h1>
+
+            <div class="hero-image-placeholder">
+
+                
+
+            </div>
+
+           
+
+            <h2>How It Works</h2>
+
+            <div class="benefits">
+
+                <div class="benefit-card">1️⃣ Fill top chamber with tap water</div>
+
+                <div class="benefit-card">2️⃣ Filter naturally drips down (no power needed!)</div>
+
+                <div class="benefit-card">3️⃣ Dispense clean, great-tasting water</div>
+
+            </div>
+
+           
+
+            <h2>Specifications</h2>
+
+            <ul style="margin-left: 2rem;">
+
+                <li>Capacity: 5 Litres (perfect for 2-3 students)</li>
+
+                <li>Size: 25cm H x 18cm W</li>
+
+                <li>Weight empty: 450g</li>
+
+                <li>Filter life: 150 Litres OR 3 months</li>
+
+                <li>Material: BPA-free Tritan plastic (shatter-resistant)</li>
+
+            </ul>
+
+           
+
+            <h2>Pricing</h2>
+
+            <div class="benefits">
+
+                <div class="benefit-card">🎓 Starter Pack (bottle + 1 filter)<br><strong style="font-size: 1.5rem;">R200</strong></div>
+
+                <div class="benefit-card">🔄 Replacement Filter<br><strong style="font-size: 1.5rem;">R89</strong></div>
+
+                <div class="benefit-card">🏠 Campus Bundle (bottle + 3 filters)<br><strong style="font-size: 1.5rem;">R150</strong> (Save R137)</div>
+
+            </div>
+
+           
+
+            <h2>Colors Available</h2>
+
+            <p>🏙️ Dorm Grey | 🏫 Campus Blue | 🌿 Eco Green</p>
+
+           
+
+            <h2>FAQ</h2>
+
+            <p><strong>Q: Does it work during load-shedding?</strong><br>A: Yes! 100% gravity-fed — no electricity needed.</p>
+
+            <p><strong>Q: When do I change the filter?</strong><br>A: When the indicator turns red OR water flow slows down (approx every 3 months).</p>
+
+            <p><strong>Q: What does it remove?</strong><br>A: Chlorine, sediment, bacteria (99% of common impurities).</p>
+
+           
+
+            <div style="background: #0A2F6C; color: white; padding: 1rem; border-radius: 12px; text-align: center; margin-top: 1rem;">
+
+                🛡️ 6-Month Warranty on bottle • 30-Day Money-Back Guarantee
+
+            </div>
+
+        </div>
+
+    </div>
+
+ 
+
+<!-- GALLERY PAGE -->
+
+<div id="gallery" class="page">
+
+    <div class="container">
+
+        <h1>Gallery</h1>
+
+        <p>See ClearDrop in real student life.</p>
+
+       
+
+        <div class="gallery-grid">
+
+           
+
+           
+
+            <div class="top-row">
+
+                <div class="gallery-item">
+
+                    <img src="loadshd.png" alt="ClearDrop Bottle">
+
+                </div>
+
+                <div class="gallery-item">
+
+                    <img src="cleanvsafter.png" alt="Clean vs Dirty Filter">
+
+                </div>
+
+                <div class="gallery-item">
+
+                    <img src="high5.png" alt="Students using ClearDrop">
+
+                </div>
+
+            </div>
+
+           
+
+           
+
+            <div class="bottom-row">
+
+                <div class="gallery-item">
+
+                    <img src="pouring.png" alt="Student studying with water bottle">
+
+                </div>
+
+                <div class="gallery-item">
+
+                    <img src="coffee.png" alt="Filter replacement demo">
+
+                </div>
+
+            </div>
+
+           
+
+        </div>
+
+    </div>
+
+</div>
+
+ 
+
+        <div style="text-align: center; margin-top: 2rem;">
+
+            <h3>Share your #ClearDropCampus</h3>
+
+            <p>Follow us on Instagram @ClearDropSA to see more student photos!</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+ 
+
+    <!-- CONTACT US PAGE -->
+
+    <div id="contact" class="page">
+
+        <div class="container">
+
+            <h1>Contact Us</h1>
+
+            <p>We'd love to hear from you! Ask us about campus bulk orders or filter subscriptions.</p>
+
+           
+
+            <div class="contact-form">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input type="text" placeholder="Thabo Nkosi">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Student Number</label>
+
+                    <input type="text" placeholder="2025123456">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input type="email" placeholder=thabo@student.spu.ac.za>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Message</label>
+
+                    <textarea rows="4" placeholder="I'd like to order 10 bottles for my residence..."></textarea>
+
+                </div>
+
+                <button class="btn" onclick="alert('Demo: Your message would be sent to hello@cleardrop.co.za')">Send Message</button>
+
+            </div>
+
+           
+
+            <div style="margin-top: 2rem;">
+
+                <h3>Other ways to reach us</h3>
+
+                <p>📧 Email: <strong>hello@cleardrop.co.za</strong></p>
+
+                <p>📞 WhatsApp/Phone: <strong>061 234 5678</strong> (Response within 24 hours, Mon-Fri)</p>
+
+                <p>📍 Address: SPU Business Hub, Kimberley, 8301 (by appointment)</p>
+
+            </div>
+
+           
+
+            <div class="social-links">
+
+                <a href="#" class="social-icon">📷 Instagram</a>
+
+                <a href="#" class="social-icon">🎵 TikTok</a>
+
+                <a href="#" class="social-icon">🐦 X (Twitter)</a>
+
+            </div>
+
+           
+
+            <div class="hero-image-placeholder" style="background: #cbd5e1; color: #1a2a3a;">
+
+                🗺️ [Map showing Sol Plaatje University campus area]
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+ 
+
+<footer>
+
+    <p>© 2026 ClearDrop. Water that works as hard as you do.</p>
+
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">Designed by Digital Marketing Specialists | MIMC62112 Group Assignment</p>
+
+</footer>
+
+ 
+
+<script>
+
+    function showPage(pageId) {
+
+        // Hide all pages
+
+        document.querySelectorAll('.page').forEach(page => {
+
+            page.classList.remove('active');
+
+        });
+
+        // Show selected page
+
+        document.getElementById(pageId).classList.add('active');
+
+        // Scroll to top
+
+        window.scrollTo(0, 0);
+
+        // Close mobile menu if open
+
+        document.getElementById('navLinks').classList.remove('show');
+
+    }
+
+   
+
+    function toggleMenu() {
+
+        document.getElementById('navLinks').classList.toggle('show');
+
+    }
+
+</script>
+
+ 
+
+</body>
+
+</html>
